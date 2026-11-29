@@ -90,40 +90,6 @@
     }
   }
 
-  // Lead forms
-  // Replace the submit handler body with your CRM / form endpoint (GoHighLevel, Formspree, Netlify, etc).
-  document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
-    var phone = form.querySelector('input[type="tel"]');
-    if (phone) {
-      phone.addEventListener('input', function () {
-        var d = phone.value.replace(/\D/g, '').slice(0, 10);
-        if (d.length > 6) phone.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
-        else if (d.length > 3) phone.value = '(' + d.slice(0, 3) + ') ' + d.slice(3);
-        else phone.value = d;
-      });
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var valid = true;
-      form.querySelectorAll('[required]').forEach(function (el) {
-        var field = el.closest('.field');
-        var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
-        if (field) field.classList.toggle('has-error', !ok);
-        if (!ok && valid) { el.focus(); valid = false; }
-      });
-      if (!valid) return;
-
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-
-      setTimeout(function () {
-        var card = form.closest('.form-card');
-        if (card) card.classList.add('is-sent');
-      }, 600);
-    });
-  });
-
   // Scroll reveal
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {

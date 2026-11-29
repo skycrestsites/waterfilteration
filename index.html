@@ -21,8 +21,8 @@
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "HomeForm Water Treatment",
-    "telephone": "+1-513-555-0142",
-    "email": "hello@homeformwater.com",
+    "telephone": "+1-937-500-0048",
+    "email": "cristian@homeformwater.com",
     "areaServed": "Greater Cincinnati, Ohio",
     "address": { "@type": "PostalAddress", "addressLocality": "Cincinnati", "addressRegion": "OH", "addressCountry": "US" }
   }
@@ -69,7 +69,7 @@
     </div>
     <div class="topbar-items">
       <span class="topbar-item hide-sm">Call or text</span>
-      <a class="topbar-item" href="tel:+15135550142"><svg class="icon"><use href="#i-phone"/></svg>(513) 555-0142</a>
+      <a class="topbar-item" href="tel:+19375000048"><svg class="icon"><use href="#i-phone"/></svg>(937) 500-0048</a>
     </div>
   </div>
 </div>
@@ -89,9 +89,9 @@
       <a class="btn btn-primary btn-sm" href="./" data-section="quote">Get My Price</a>
     </nav>
     <div class="header-actions">
-      <a class="header-phone" href="tel:+15135550142">
+      <a class="header-phone" href="tel:+19375000048">
         <span class="header-phone-icon"><svg class="icon icon-sm"><use href="#i-phone"/></svg></span>
-        <span class="header-phone-text"><small>Call or text</small><strong>(513) 555-0142</strong></span>
+        <span class="header-phone-text"><small>Call or text</small><strong>(937) 500-0048</strong></span>
       </a>
       <a class="btn btn-primary btn-sm" href="./" data-section="quote">Get My Price</a>
     </div>
@@ -113,7 +113,7 @@
         <p class="hero-lead">We give 100% honest prices that work around your budget and the needs of your home and family. No in-home sales pitch, just a straight conversation and one out-the-door price.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./" data-section="systems">See Systems &amp; Prices</a>
-          <a class="btn btn-ghost-light" href="tel:+15135550142"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call Us</a>
+          <a class="btn btn-ghost-light" href="tel:+19375000048"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call Us</a>
         </div>
         <ul class="hero-points">
           <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>No in-home sales pitch</li>
@@ -122,65 +122,228 @@
         </ul>
       </div>
 
-      <div class="form-card" id="quote">
+      <div class="form-card calc" id="quote">
         <div class="form-card-head">
-          <h2>Get your out-the-door price</h2>
-          <p>No in-home sales visit. We'll call you the same business day.</p>
+          <div class="calc-head-row"><h2>Find your system &amp; price</h2><span class="calc-steplabel" data-step-label>Step 1 of 4</span></div>
+          <p>A few quick questions. Get your local water report and out-the-door price.</p>
+          <div class="calc-progress" aria-hidden="true"><span class="done"></span><span></span><span></span><span></span></div>
         </div>
         <div class="form-card-body">
-          <form data-lead-form novalidate>
-            <div class="form-grid">
-              <div class="field full">
-                <label for="f-name">Full name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+
+          <div class="calc-step" data-step="1">
+            <div class="field">
+              <label for="c-zip">Your ZIP code</label>
+              <input id="c-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="45040">
+            </div>
+            <div class="calc-zip" data-zip-result hidden></div>
+            <div class="field">
+              <span class="label">Water source</span>
+              <div class="pills pills-3">
+                <button type="button" class="pill on" data-choice="source" data-value="city" aria-pressed="true">City water</button>
+                <button type="button" class="pill" data-choice="source" data-value="well" aria-pressed="false">Private well</button>
+                <button type="button" class="pill" data-choice="source" data-value="unsure" aria-pressed="false">Not sure</button>
               </div>
+            </div>
+            <p class="calc-error" role="alert" hidden></p>
+            <div class="calc-nav"><button type="button" class="btn btn-primary btn-block" data-nav="next">Check My Water</button></div>
+          </div>
+
+          <div class="calc-step" data-step="2" hidden>
+            <div class="field">
+              <span class="label">People living in your home</span>
+              <div class="pills pills-4">
+                <button type="button" class="pill" data-choice="people" data-value="1-2">1-2</button>
+                <button type="button" class="pill" data-choice="people" data-value="3-4">3-4</button>
+                <button type="button" class="pill" data-choice="people" data-value="5-6">5-6</button>
+                <button type="button" class="pill" data-choice="people" data-value="7+">7+</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Bathrooms</span>
+              <div class="pills pills-3">
+                <button type="button" class="pill" data-choice="bathrooms" data-value="1-2">1-2</button>
+                <button type="button" class="pill" data-choice="bathrooms" data-value="2.5-3">2.5-3</button>
+                <button type="button" class="pill" data-choice="bathrooms" data-value="3.5+">3.5+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-location">Where is your main water line?</label>
+              <select id="c-location" name="location">
+                <option value="">Select one</option>
+                <option>Unfinished Basement</option>
+                <option>Finished Basement</option>
+                <option>Garage / Utility Room</option>
+                <option>Crawlspace / Slab</option>
+                <option>Not Sure</option>
+              </select>
+            </div>
+            <p class="calc-error" role="alert" hidden></p>
+            <div class="calc-nav"><button type="button" class="btn btn-outline" data-nav="back">Back</button><button type="button" class="btn btn-primary" data-nav="next">Continue</button></div>
+          </div>
+
+          <div class="calc-step" data-step="3" hidden>
+            <div data-branch="city">
               <div class="field">
-                <label for="f-phone">Phone</label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your number" required>
-              </div>
-              <div class="field">
-                <label for="f-zip">ZIP code</label>
-                <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="45202" required>
-              </div>
-              <div class="field full">
-                <span class="label" id="source-label">Water source</span>
-                <div class="segmented" role="radiogroup" aria-labelledby="source-label">
-                  <input type="radio" id="src-city" name="water_source" value="city" checked><label for="src-city">City water</label>
-                  <input type="radio" id="src-well" name="water_source" value="well"><label for="src-well">Private well</label>
-                  <input type="radio" id="src-unsure" name="water_source" value="unsure"><label for="src-unsure">Not sure</label>
+                <span class="label">What level of filtration &amp; softening do you want?</span>
+                <div class="options">
+                  <button type="button" class="option on" data-choice="tier" data-value="single" aria-pressed="true"><span class="option-top"><strong>Complete Filtration + Softening</strong><b>$2,995</b></span><span>Single tank. Coconut carbon and softening resin together.</span></button>
+                  <button type="button" class="option" data-choice="tier" data-value="max" aria-pressed="false"><span class="option-top"><strong>Maximum Dual-Tank</strong><b>$3,995</b></span><span>Dedicated carbon tank plus softening tank for peak flow.</span></button>
                 </div>
               </div>
-              <div class="field full">
-                <label for="f-system">What are you interested in?</label>
-                <select id="f-system" name="system" required>
-                  <option value="" selected disabled>Select one</option>
-                  <option>Water softener</option>
-                  <option>Softener + carbon filtration</option>
-                  <option>Well water system</option>
-                  <option>Drinking water system (RO)</option>
-                  <option>Not sure, help me choose</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label class="consent">
-                  <input type="checkbox" name="sms_consent">
-                  <span>I agree to receive calls and texts from HomeForm Water Treatment about my request. Msg &amp; data rates may apply. Reply STOP to opt out. Consent is not required to purchase. See our <a href="privacy/">Privacy Policy</a> and <a href="terms/">Terms</a>.</span>
-                </label>
-              </div>
-              <div class="field full">
-                <button class="btn btn-primary btn-block" type="submit">Get My Out-the-Door Price</button>
+              <div class="field">
+                <span class="label">Notice a strong chemical taste or mild sulfur smell?</span>
+                <div class="pills pills-2">
+                  <button type="button" class="pill on" data-choice="catalytic" data-value="no" aria-pressed="true">Standard carbon</button>
+                  <button type="button" class="pill" data-choice="catalytic" data-value="yes" aria-pressed="false">Catalytic +$100</button>
+                </div>
               </div>
             </div>
-            <div class="form-foot">
-              <span><svg class="icon"><use href="#i-lock"/></svg>Your info is never sold</span>
-              <span><svg class="icon"><use href="#i-check"/></svg>No pushy follow-ups</span>
+            <div data-branch="well" hidden>
+              <div class="field">
+                <span class="label">What are you noticing with your well water?</span>
+                <div class="options">
+                  <button type="button" class="option on" data-choice="well" data-value="stains" aria-pressed="true"><span class="option-top"><strong>Rust stains or rotten egg odor</strong></span><span>Orange staining, metallic taste or sulfur smell.</span></button>
+                  <button type="button" class="option" data-choice="well" data-value="heavy" aria-pressed="false"><span class="option-top"><strong>Heavy iron and odor plus scale</strong></span><span>Staining, smell and crusty buildup on fixtures.</span></button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-lab">Have a lab test? Hardness in GPG <em>(optional)</em></label>
+                <input id="c-lab" name="lab_gpg" type="text" inputmode="decimal" placeholder="e.g. 18">
+              </div>
             </div>
-          </form>
+            <div class="calc-banner"><img src="assets/img/products/ro-faucet.webp" alt="" width="400" height="400"><span><strong>Included free in every package:</strong> a tankless reverse osmosis drinking water system at your kitchen sink.</span></div>
+            <div class="calc-nav"><button type="button" class="btn btn-outline" data-nav="back">Back</button><button type="button" class="btn btn-primary" data-nav="next">Continue</button></div>
+          </div>
+
+          <div class="calc-step" data-step="4" hidden>
+            <p class="calc-intro">Your system and price are ready. Where should we send them?</p>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="c-first">First name</label>
+                <input id="c-first" name="first_name" type="text" autocomplete="given-name" placeholder="Jane">
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone</label>
+                <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your number">
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+              </div>
+              <div class="field full">
+                <span class="label">Best way to reach you</span>
+                <div class="pills pills-3">
+                  <button type="button" class="pill on" data-choice="contact" data-value="Text Message" aria-pressed="true">Text</button>
+                  <button type="button" class="pill" data-choice="contact" data-value="Phone Call" aria-pressed="false">Call</button>
+                  <button type="button" class="pill" data-choice="contact" data-value="Email" aria-pressed="false">Email</button>
+                </div>
+              </div>
+            </div>
+            <p class="consent-note">By continuing, you agree to be contacted by HomeForm Water Treatment about your quote by call, text or email. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy/">Privacy Policy</a>.</p>
+            <p class="calc-error" role="alert" hidden></p>
+            <div class="calc-nav"><button type="button" class="btn btn-outline" data-nav="back">Back</button><button type="button" class="btn btn-primary" data-nav="reveal">Reveal My Price</button></div>
+          </div>
+
+          <div class="form-foot">
+            <span><svg class="icon"><use href="#i-lock"/></svg>Your info is never sold</span>
+            <span><svg class="icon"><use href="#i-check"/></svg>No in-home sales visit</span>
+          </div>
         </div>
-        <div class="form-success" role="status" aria-live="polite">
+        <div class="calc-ready">
           <div class="icon-wrap"><svg class="icon icon-lg"><use href="#i-check"/></svg></div>
-          <h3>Request received</h3>
-          <p>Thanks! We'll reach out today with your out-the-door price. Questions in the meantime? Call or text <a href="tel:+15135550142">(513) 555-0142</a>.</p>
+          <h3>Your results are ready</h3>
+          <p>Your local water report, recommended system and out-the-door price are just below.</p>
+          <a class="btn btn-primary btn-block" href="./" data-section="results">View My Results</a>
+          <button type="button" class="text-link calc-restart" data-calc-restart>Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator results -->
+  <section class="section results" id="results" hidden>
+    <div class="wrap">
+      <div class="results-head">
+        <div>
+          <span class="eyebrow">Your results</span>
+          <h2><span data-r-first>Here</span>'s the right system for your home.</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-calc-restart>Start over</button>
+      </div>
+
+      <div class="results-grid">
+        <article class="r-package">
+          <div class="r-media">
+            <span class="ribbon blue" data-r-tag>Most popular</span>
+            <img data-r-img src="assets/img/products/softener-carbon.webp" alt="Your recommended water treatment system" width="760" height="760">
+            <div class="r-ro" data-r-ro><img src="assets/img/products/ro-faucet.webp" alt="" width="400" height="400"><span>Tankless RO<br>included</span></div>
+          </div>
+          <div class="r-body">
+            <h3 data-r-name></h3>
+            <p data-r-blurb></p>
+            <ul class="r-lines" data-r-lines></ul>
+            <div class="r-total">
+              <div><small>Your out-the-door price</small><strong data-r-price></strong></div>
+              <span>Equipment, installation<br>and all fees</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-open-callback><svg class="icon icon-sm"><use href="#i-phone"/></svg>Speak to a Team Member Now</button>
+            <details class="downsell">
+              <summary>Looking to lower your out-the-door price? View budget options</summary>
+              <label class="ds-row"><input type="checkbox" name="ds_ro"><span><strong>Remove the tankless RO system</strong><small>Save $350</small></span></label>
+              <label class="ds-row" data-downsell="stepdown"><input type="checkbox" name="ds_step"><span><strong>Step down to the single tank</strong><small>Save $1,000</small></span></label>
+            </details>
+          </div>
+        </article>
+
+        <div class="r-side">
+          <div class="r-card r-water">
+            <span class="r-kicker">Your local water</span>
+            <h3 data-w-region></h3>
+            <div class="r-gpg"><strong data-w-gpg></strong><span data-w-label></span></div>
+            <div class="meter"><span data-w-meter></span></div>
+            <div class="meter-scale"><span>Soft</span><span>Moderate</span><span>Hard</span><span>Very hard</span></div>
+            <p class="r-range" data-w-range></p>
+            <p class="r-note" data-w-note hidden></p>
+            <p class="r-source"><svg class="icon icon-sm"><use href="#i-file"/></svg><span>Source: <span data-w-source></span></span></p>
+          </div>
+          <div class="r-card r-fit">
+            <span class="r-kicker">Why this system fits your home</span>
+            <div class="r-stats">
+              <div><strong data-f-daily></strong><span>Gallons / day</span></div>
+              <div><strong data-f-grains></strong><span>Grains / day</span></div>
+              <div><strong data-f-weekly></strong><span>Grains / week</span></div>
+            </div>
+            <p data-f-why></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-grid r-lower">
+        <div class="r-card">
+          <span class="r-kicker">Predicted maintenance</span>
+          <ul class="m-list" data-m-list></ul>
+          <p class="r-warranty"><svg class="icon icon-sm"><use href="#i-shield"/></svg>Lifetime warranty on tanks and valve wear parts, 5 years on electronics, 12 months on media.</p>
+        </div>
+        <div class="r-card">
+          <span class="r-kicker">Owner tutorials</span>
+          <div class="accordion tutorials">
+            <details data-tutorial="carbon">
+              <summary>How carbon filtration protects skin, hair &amp; plumbing<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
+              <div class="answer"><p>Carbon grabs chlorine before water reaches your shower, faucets and water heater. That means less dryness on skin and hair, no chlorine smell, and it protects the softening resin downstream so it lasts 10 to 15 years. There's nothing for you to do: the system backwashes the carbon automatically.</p></div>
+            </details>
+            <details data-tutorial="salt">
+              <summary>Brine tank salt refills<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
+              <div class="answer"><p>Use high-purity salt pellets only, never rock salt, which leaves dirt that clogs the brine tank. Check the level once a month and keep it at least a few inches above the water, about half to two-thirds full. If the salt crusts over into a hard "bridge," break it up gently with a broom handle.</p></div>
+            </details>
+            <details data-tutorial="bypass">
+              <summary>Bypass valve &amp; 72-hour memory backup<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
+              <div class="answer"><p>Turn the bypass handle to send water around the system, for filling a pool, watering the lawn or during service. Turn it back to resume treated water. The ceramic disc valve holds your settings for 72 hours during a power outage; after a longer outage, just check that the time of day is correct.</p></div>
+            </details>
+            <details data-tutorial="ro">
+              <summary>Yearly twist-and-lock RO filter change<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
+              <div class="answer"><p>Once a year: turn off the cold water feed under the sink and open the RO faucet to release pressure. Twist the old cartridge counterclockwise to remove it, twist the new one in until it locks, then turn the water back on and run the faucet for about 5 minutes to flush. No tools needed.</p></div>
+            </details>
+          </div>
         </div>
       </div>
     </div>
@@ -324,94 +487,92 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="eyebrow">Systems &amp; out-the-door prices</span>
-        <h2>Pick your system. See your price.</h2>
-        <p>American-made systems assembled in Fort Worth, Texas. Every price includes the equipment, professional installation and all fees.</p>
+        <h2>Three systems. One honest price each.</h2>
+        <p>American-made systems assembled in Fort Worth, Texas. Every price is out the door: equipment, a tankless RO drinking water system, professional installation and all fees.</p>
       </div>
       <div class="grid-3 m-scroll">
-
-        <article class="system-card reveal">
-          <div class="system-media">
-            <span class="ribbon light">City water</span>
-            <img src="assets/img/products/softener.webp" alt="Whole-home water softener with brine tank" width="760" height="760" loading="lazy">
-          </div>
-          <div class="system-body">
-            <h3>Water Softener</h3>
-            <p>Ends hard water scale, spots and soap scum throughout your entire home.</p>
-            <div class="spec-row">
-              <div><strong>48K</strong><span>Grains</span></div>
-              <div><strong>CG10</strong><span>Resin</span></div>
-              <div><strong>Ceramic</strong><span>Disc valve</span></div>
-            </div>
-            <ul class="checklist">
-              <li><svg class="icon"><use href="#i-check"/></svg>XL 64,000 grain size for larger homes</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Protects plumbing and appliances from scale</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Professional installation included</li>
-            </ul>
-            <div class="system-foot">
-              <div class="price"><small>Out the door</small><strong>$1,895</strong></div>
-              <a class="text-link" href="./" data-section="quote">Get started <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-        </article>
 
         <article class="system-card featured reveal">
           <div class="system-media">
             <span class="ribbon blue">Most popular</span>
             <img src="assets/img/products/softener-carbon.webp" alt="Single-tank water softener with carbon filtration and brine tank" width="760" height="760" loading="lazy">
+            <div class="ro-inset"><img src="assets/img/products/ro-faucet.webp" alt="" width="400" height="400" loading="lazy"><span>Tankless RO<br>included</span></div>
           </div>
           <div class="system-body">
-            <h3>Softener + Carbon Filtration</h3>
-            <p>Softening and chlorine removal in one tank. Better water for drinking, bathing and everything in between.</p>
+            <h3>WH FilterSoft Single Tank</h3>
+            <p>Complete filtration and softening in one tank, plus filtered drinking water at your kitchen sink.</p>
             <div class="spec-row">
               <div><strong>36K</strong><span>Grains</span></div>
               <div><strong>Coconut</strong><span>Carbon</span></div>
-              <div><strong>25.5</strong><span>GPM valve</span></div>
+              <div><strong>7-stage</strong><span>Tankless RO</span></div>
             </div>
             <ul class="checklist">
               <li><svg class="icon"><use href="#i-check"/></svg>Removes hardness, chlorine taste and odor</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Long-life softening resin</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>XL 48,000 grain size for larger homes</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Best fit for most city water homes</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Catalytic carbon upgrade available (+$100)</li>
             </ul>
             <div class="system-foot">
-              <div class="price"><small>Out the door</small><strong>$2,295</strong></div>
-              <a class="text-link" href="./" data-section="quote">Get started <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              <div class="price"><small>Out the door</small><strong>$2,995</strong></div>
+              <a class="text-link" href="./" data-section="quote">Get my price <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
 
         <article class="system-card reveal">
           <div class="system-media">
-            <span class="ribbon">Private wells</span>
-            <img src="assets/img/products/well-system.webp" alt="Dual-tank well water iron filter and softener with brine tank" width="760" height="760" loading="lazy">
+            <span class="ribbon">Max filtration</span>
+            <img src="assets/img/products/dual-tank.webp" alt="Dual-tank carbon filter and water softener with brine tank" width="760" height="760" loading="lazy">
+            <div class="ro-inset"><img src="assets/img/products/ro-faucet.webp" alt="" width="400" height="400" loading="lazy"><span>Tankless RO<br>included</span></div>
           </div>
           <div class="system-body">
-            <h3>Well Water System</h3>
-            <p>An air-injection iron filter paired with a softener. Stops rust stains, rotten egg smell and hard water.</p>
+            <h3>WH FilterSoft MAX Dual Tank</h3>
+            <p>A dedicated full-size carbon tank and softening tank for bigger households and peak water use.</p>
             <div class="spec-row">
               <div><strong>2-tank</strong><span>System</span></div>
-              <div><strong>AIO</strong><span>Iron filter</span></div>
-              <div><strong>Softener</strong><span>Included</span></div>
+              <div><strong>Full-size</strong><span>Carbon</span></div>
+              <div><strong>7-stage</strong><span>Tankless RO</span></div>
+            </div>
+            <ul class="checklist">
+              <li><svg class="icon"><use href="#i-check"/></svg>Full flow to every shower at once</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Best for 5+ people or 3.5+ bathrooms</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Catalytic carbon upgrade available (+$100)</li>
+            </ul>
+            <div class="system-foot">
+              <div class="price"><small>Out the door</small><strong>$3,995</strong></div>
+              <a class="text-link" href="./" data-section="quote">Get my price <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="system-card reveal">
+          <div class="system-media">
+            <span class="ribbon light">Private wells</span>
+            <img src="assets/img/products/well-aio.webp" alt="Air injection iron and sulfur filter for well water" width="760" height="760" loading="lazy">
+            <div class="ro-inset"><img src="assets/img/products/ro-faucet.webp" alt="" width="400" height="400" loading="lazy"><span>Tankless RO<br>included</span></div>
+          </div>
+          <div class="system-body">
+            <h3>Well Water Iron Breaker AIO</h3>
+            <p>Chemical-free air injection that stops rust stains and rotten egg smell from your well.</p>
+            <div class="spec-row">
+              <div><strong>Air</strong><span>Injection</span></div>
+              <div><strong>No</strong><span>Chemicals</span></div>
+              <div><strong>7-stage</strong><span>Tankless RO</span></div>
             </div>
             <ul class="checklist">
               <li><svg class="icon"><use href="#i-check"/></svg>Treats iron, manganese and sulfur odor</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Chemical-free air injection oxidation</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Softens water after iron is removed</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Ends orange staining on fixtures and laundry</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Low maintenance, media lasts 6 to 8 years</li>
             </ul>
             <div class="system-foot">
-              <div class="price"><small>Out the door</small><strong>$3,495</strong></div>
-              <a class="text-link" href="./" data-section="quote">Get started <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              <div class="price"><small>Out the door</small><strong>$2,995</strong></div>
+              <a class="text-link" href="./" data-section="quote">Get my price <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
       </div>
       <p class="swipe-hint" aria-hidden="true">Swipe to compare <svg class="icon"><use href="#i-arrow"/></svg></p>
 
-      <div class="addons">
-        <div class="addon reveal"><img src="assets/img/products/reverse-osmosis.webp" alt="" width="760" height="760" loading="lazy"><div><strong>Drinking Water (RO)</strong><span>5-stage with storage tank</span></div><b>$695</b></div>
-        <div class="addon reveal"><img src="assets/img/products/dual-tank.webp" alt="" width="760" height="760" loading="lazy"><div><strong>Dual-Tank Softener + Carbon</strong><span>Maximum filtration, large homes</span></div><b>$2,995</b></div>
-        <div class="addon reveal"><img src="assets/img/products/salt-free.webp" alt="" width="760" height="760" loading="lazy"><div><strong>Salt-Free Conditioner</strong><span>Scale control, no salt</span></div><b>$1,495</b></div>
-      </div>
-      <p class="otd-note reveal"><svg class="icon"><use href="#i-tag"/></svg>All prices are out the door: equipment, standard installation and fees included.</p>
+      <p class="otd-note reveal"><svg class="icon"><use href="#i-tag"/></svg>Every package includes a 7-stage tankless RO system (NSF/ANSI 58 certified, 800 GPD) and professional installation.</p>
     </div>
   </section>
 
@@ -484,20 +645,22 @@
       <div class="city-copy reveal">
         <span class="eyebrow">Proudly local</span>
         <h2>Cincinnati owned, built &amp; operated.</h2>
-        <p>We live here, we work here, and we drink the same water you do. When you call HomeForm, you talk to a neighbor, not a national call center.</p>
+        <p>We live here, we work here, and we drink the same water you do. We serve Greater Cincinnati, Dayton, Northern Kentucky and the surrounding area. When you call HomeForm, you talk to a neighbor, not a national call center.</p>
         <div class="chips">
           <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Cincinnati</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Dayton</span>
           <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Mason</span>
           <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>West Chester</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Blue Ash</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Loveland</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Anderson</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Hyde Park</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Montgomery</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Middletown</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Monroe</span>
           <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Fairfield</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Lebanon</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Springboro</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Centerville</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Kettering</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Loveland</span>
           <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Milford</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Liberty Township</span>
-          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Indian Hill</span>
+          <span class="chip"><svg class="icon"><use href="#i-pin"/></svg>Northern Kentucky</span>
         </div>
       </div>
     </div>
@@ -513,7 +676,7 @@
         <div class="faq-contact">
           <h3>Talk to a water specialist</h3>
           <p>Call or text. Real answers from a real person.</p>
-          <a class="btn btn-primary btn-sm btn-block" href="tel:+15135550142"><svg class="icon icon-sm"><use href="#i-phone"/></svg>(513) 555-0142</a>
+          <a class="btn btn-primary btn-sm btn-block" href="tel:+19375000048"><svg class="icon icon-sm"><use href="#i-phone"/></svg>(937) 500-0048</a>
         </div>
       </div>
       <div class="accordion reveal">
@@ -531,7 +694,7 @@
         </details>
         <details>
           <summary>How do I know which system I need?<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Most homes on Cincinnati city water get the biggest improvement from a softener with carbon filtration, and many add a drinking water system. Homes on private wells with staining or a sulfur smell usually need our well water system. Not sure? Choose "help me choose" on the form and we'll guide you.</p></div>
+          <div class="answer"><p>Use the system finder at the top of this page. Enter your ZIP code and it pulls your area's water hardness from local water quality reports, then sizes a system to your household and shows your out-the-door price. Prefer to talk? Call us and we'll walk you through it.</p></div>
         </details>
         <details>
           <summary>Who installs the system?<span class="plus"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
@@ -557,7 +720,7 @@
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="./" data-section="quote">Get My Price</a>
-          <a class="btn btn-ghost-light" href="tel:+15135550142"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call (513) 555-0142</a>
+          <a class="btn btn-ghost-light" href="tel:+19375000048"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call (937) 500-0048</a>
         </div>
       </div>
     </div>
@@ -601,8 +764,8 @@
       <div>
         <h4>Contact</h4>
         <ul class="footer-contact">
-          <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+15135550142">(513) 555-0142</a></li>
-          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:hello@homeformwater.com">hello@homeformwater.com</a></li>
+          <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+19375000048">(937) 500-0048</a></li>
+          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:cristian@homeformwater.com">cristian@homeformwater.com</a></li>
           <li><svg class="icon"><use href="#i-pin"/></svg><span>Cincinnati, Ohio</span></li>
           <li><svg class="icon"><use href="#i-clock"/></svg><span>Mon to Sat, 8:00am to 6:00pm</span></li>
         </ul>
@@ -618,11 +781,46 @@
   </div>
 </footer>
 
+<!-- Callback modal -->
+<dialog class="modal" id="callback" aria-labelledby="cb-title">
+  <div class="modal-inner">
+    <button type="button" class="modal-x" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="modal-form">
+      <h3 id="cb-title">Speak to a team member</h3>
+      <p>We'll call you about your system and confirm your install details. No in-home sales visit.</p>
+      <form novalidate>
+        <div class="field">
+          <label for="cb-street">Street address</label>
+          <input id="cb-street" name="street" type="text" autocomplete="street-address" placeholder="123 Main St" required>
+        </div>
+        <div class="field">
+          <label for="cb-time">Best time to reach you</label>
+          <select id="cb-time" name="best_time">
+            <option>As soon as possible</option>
+            <option>Morning (8am to 12pm)</option>
+            <option>Afternoon (12pm to 4pm)</option>
+            <option>Evening (4pm to 7pm)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Request My Call</button>
+      </form>
+      <p class="modal-alt">Rather call now? <a href="tel:+19375000048">(937) 500-0048</a></p>
+    </div>
+    <div class="modal-done">
+      <div class="icon-wrap"><svg class="icon icon-lg"><use href="#i-check"/></svg></div>
+      <h3>You're on our call list</h3>
+      <p>A HomeForm team member will reach out at the time you picked. Talk soon!</p>
+      <button type="button" class="btn btn-outline btn-block" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="mobile-bar">
-  <a class="btn btn-outline" href="tel:+15135550142"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn-outline" href="tel:+19375000048"><svg class="icon icon-sm"><use href="#i-phone"/></svg>Call</a>
   <a class="btn btn-primary" href="./" data-section="quote">Get My Price</a>
 </div>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/calculator.js"></script>
 </body>
 </html>
