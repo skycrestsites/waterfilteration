@@ -219,6 +219,7 @@ main:focus { outline: none; }
 .seal:hover { transform: translateY(-3px); }
 .seal text { font-family: var(--font); }
 .seal .ring-text { font-size: 7.2px; font-weight: 700; letter-spacing: 1.4px; fill: var(--navy); }
+.seal .ring-text.ring-tight { font-size: 6.4px; letter-spacing: .9px; }
 .seal .big { font-weight: 800; fill: var(--navy); }
 .seal .small { font-size: 6.6px; font-weight: 700; letter-spacing: 1.1px; fill: var(--blue); }
 .seal .dotc { fill: var(--sky); }
@@ -543,6 +544,40 @@ main:focus { outline: none; }
   .r-card { padding: 20px; }
   .pill { font-size: .75rem; }
   .option { padding: 11px 12px; }
+}
+
+/* Founders ---------------------------------------------------------------- */
+.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1040px; margin: 0 auto; }
+.founder { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+.founder-photo { display: block; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 22%; background: var(--mist); }
+.founder-head { padding: 26px 30px 0; }
+.founder-role { display: inline-block; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); background: var(--sky-wash); padding: 5px 10px; border-radius: 999px; }
+.founder-head h3 { font-size: 1.5rem; color: var(--navy); margin: 12px 0 6px; line-height: 1.2; }
+.founder-mail { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 600; color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
+.founder-mail .icon { width: 16px; height: 16px; flex: none; }
+.founder-mail:hover { color: var(--navy); text-decoration: underline; }
+.founder-bio { padding: 18px 30px 30px; border-top: 1px solid var(--line); margin-top: 20px; }
+.founder-bio p { color: var(--slate); font-size: .9375rem; line-height: 1.75; margin: 0 0 14px; }
+.founder-bio .founder-goal { margin: 0; padding: 14px 16px; background: var(--fog); border-left: 3px solid var(--sky); border-radius: 0 10px 10px 0; color: var(--navy); font-weight: 600; font-size: .875rem; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .founders { grid-template-columns: minmax(0, 1fr); max-width: 620px; gap: 20px; }
+}
+@media (max-width: 720px) {
+  .founder { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 20px; }
+  .founder-photo { width: 88px; height: 88px; aspect-ratio: 1; border-radius: 50%; object-position: 50% 18%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--sky); }
+  .founder-head { padding: 0; min-width: 0; }
+  .founder-head h3 { font-size: 1.25rem; margin: 8px 0 2px; }
+  .founder-role { font-size: .625rem; padding: 4px 8px; }
+  .founder-mail { font-size: .75rem; overflow-wrap: normal; white-space: nowrap; }
+  .founder-mail .icon { display: none; }
+  .founder-bio { grid-column: 1 / -1; padding: 16px 0 0; margin-top: 18px; }
+}
+@media (max-width: 359px) {
+  .founder { grid-template-columns: 72px minmax(0, 1fr); padding: 16px; }
+  .founder-photo { width: 72px; height: 72px; }
+  .founder-mail { white-space: normal; overflow-wrap: anywhere; }
+  .founder-bio p { font-size: .875rem; line-height: 1.7; margin-bottom: 12px; }
 }
 
 /* Legal pages ------------------------------------------------------------ */
